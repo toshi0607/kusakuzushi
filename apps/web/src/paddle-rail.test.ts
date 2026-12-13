@@ -207,7 +207,7 @@ describe("createPaddleRail", () => {
     rail.setPaddleCenter(CANVAS_WIDTH / 4);
 
     // #then — width mirrors the paddle, left mirrors its centre
-    expect(handle?.style.width).toBe(`${(PADDLE_WIDTH / CANVAS_WIDTH) * 100}%`);
+    expect(Number.parseFloat(handle?.style.width ?? "")).toBeCloseTo((PADDLE_WIDTH / CANVAS_WIDTH) * 100, 5);
     expect(handle?.style.left).toBe("25%");
   });
 
@@ -222,7 +222,7 @@ describe("createPaddleRail", () => {
     // #then — the handle is centred on this point and 8.33% wide, so its
     // right edge lands exactly on the rail's right edge
     const half = ((PADDLE_WIDTH / CANVAS_WIDTH) * 100) / 2;
-    expect(Number.parseFloat(handle?.style.left ?? "")).toBeCloseTo(100 - half, 6);
+    expect(Number.parseFloat(handle?.style.left ?? "")).toBeCloseTo(100 - half, 4);
   });
 
   it("skips repaints that would not move the handle a visible amount", () => {

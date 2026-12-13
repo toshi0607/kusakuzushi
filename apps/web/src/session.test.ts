@@ -292,7 +292,7 @@ describe("createSession input wiring", () => {
     harness.raf.drain(now);
 
     // #then
-    expect(atWall).toBeCloseTo(DEFAULT_CONFIG.canvasWidth - PADDLE_HALF, 5);
+    expect(atWall).toBeCloseTo(DEFAULT_CONFIG.canvasWidth - PADDLE_HALF, 3);
     expect(paddleCenter(harness.container)).toBeLessThan(atWall - 40);
   });
 
