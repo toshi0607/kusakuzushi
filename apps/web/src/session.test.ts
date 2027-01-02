@@ -292,7 +292,8 @@ describe("createSession input wiring", () => {
     harness.raf.drain(now);
 
     // #then
-    expect(atWall).toBeCloseTo(DEFAULT_CONFIG.canvasWidth - PADDLE_HALF, 5);
+    // precision 3, not 5: jsdom 31+ rounds style value serialization
+    expect(atWall).toBeCloseTo(DEFAULT_CONFIG.canvasWidth - PADDLE_HALF, 3);
     expect(paddleCenter(harness.container)).toBeLessThan(atWall - 40);
   });
 
